@@ -1,34 +1,33 @@
-# taf-bedtools
+# BEDTools
 
-TAFFISH wrapper for [BEDTools](https://bedtools.readthedocs.io/), a widely
-used command-line toolkit for genome arithmetic on BED, GFF/GTF, VCF, and BAM
-files.
+BEDTools finds overlaps, merges intervals and compares genomic features in BED, GFF, GTF, VCF and BAM files.
 
-This repository packages upstream BEDTools 2.31.1 as a TAFFISH tool app. It
-exposes the upstream `bedtools` command through a versioned TAFFISH entry point
-while keeping the runtime environment inside a portable Debian 12 container
-image.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bedtools` · `2.31.1-r1` · [Upstream](https://github.com/arq5x/bedtools2) · [TAFFISH Hub](https://taffish.github.io/en/apps/bedtools/2.31.1-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install bedtools
-```
-
-Install the exact release:
-
-```sh
 taf install bedtools 2.31.1-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Use `query.bed` and `targets.bed` with matching chromosome names and coordinates from the same assembly.
 
 ```sh
-taf install --from .
+taf-bedtools-v2.31.1-r1 bedtools intersect -a query.bed -b targets.bed
 ```
+
+The terminal lists overlapping intervals. No records are expected if the two sets do not intersect.
 
 ## Usage
 
@@ -98,7 +97,62 @@ taf-bedtools bedtools --help
 taf-bedtools bedtools --version
 ```
 
-## Package
+### TAFFISH help
+
+```sh
+taf-bedtools-v2.31.1-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/bedtools/2.31.1-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+The interval examples use BED files. Merging expects sorted intervals, and the sorting example writes them to standard output. Keep the input and output paths in the working directory or on a mounted volume.
+
+## Technical Details
+
+Release: [v2.31.1-r1](https://github.com/taffish/bedtools/tree/v2.31.1-r1) · [Package manifest](https://github.com/taffish/bedtools/blob/f24ea4d406cb00de1ad5fd812f67008c1fc158c0/taffish.toml) · Image: `ghcr.io/taffish/bedtools:2.31.1-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [BEDTools](https://bedtools.readthedocs.io/), a widely
+used command-line toolkit for genome arithmetic on BED, GFF/GTF, VCF, and BAM
+files.
+
+This repository packages upstream BEDTools 2.31.1 as a TAFFISH tool app. It
+exposes the upstream `bedtools` command through a versioned TAFFISH entry point
+while keeping the runtime environment inside a portable Debian 12 container
+image.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install bedtools
+```
+
+Install the exact release:
+
+```sh
+taf install bedtools 2.31.1-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: bedtools
@@ -108,7 +162,10 @@ kind: tool
 image: ghcr.io/taffish/bedtools:2.31.1-r1
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It compiles BEDTools
 2.31.1 from the upstream GitHub release tarball in a builder stage, then copies
@@ -156,15 +213,10 @@ During TAFFISH Hub indexing, this smoke metadata verifies that the published
 image exposes the modern command, representative legacy aliases, core help
 paths, the expected upstream version, and a minimal interval-overlap workflow.
 
-## Upstream
+</details>
 
-- Project: BEDTools
-- Documentation: <https://bedtools.readthedocs.io/>
-- Source: <https://github.com/arq5x/bedtools2>
-- Release tags: <https://github.com/arq5x/bedtools2/releases>
-- Upstream license: MIT
-
-## Maintainer Notes
+<details>
+<summary>Maintainer Notes</summary>
 
 Useful checks before publishing:
 
@@ -179,6 +231,26 @@ docker run --rm ghcr.io/taffish/bedtools:2.31.1-r1 bedtools --version
 docker run --rm ghcr.io/taffish/bedtools:2.31.1-r1 intersectBed -h
 ```
 
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+### Upstream
+
+- Project: BEDTools
+- Documentation: <https://bedtools.readthedocs.io/>
+- Source: <https://github.com/arq5x/bedtools2>
+- Release tags: <https://github.com/arq5x/bedtools2/releases>
+- Upstream license: MIT
+
+### Packaging and third-party terms
+
 The repository wrapper files are licensed under Apache-2.0. Upstream BEDTools
 is distributed under the MIT license, and third-party runtime components are
 distributed under their own upstream licenses.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.

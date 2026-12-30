@@ -8,6 +8,10 @@ BEDTools finds overlaps, merges intervals and compares genomic features in BED, 
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**BEDTools 2.31.1** provides `bedtools`. Use a subcommand such as `bedtools intersect`, or put a legacy executable directly after the launcher. Examples include `intersectBed` and `mergeBed` for intervals, `sortBed` for ordering and `genomeCoverageBed` for coverage.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.

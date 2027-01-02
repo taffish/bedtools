@@ -2,9 +2,14 @@
 
 BEDTools finds overlaps, merges intervals and compares genomic features in BED, GFF, GTF, VCF and BAM files.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+BEDTools is developed by the [BEDTools project](https://github.com/arq5x/bedtools2). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `bedtools` · `2.31.1-r1` · [Upstream](https://github.com/arq5x/bedtools2) · [TAFFISH Hub](https://taffish.github.io/en/apps/bedtools/2.31.1-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bedtools` · `2.31.1-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/bedtools/2.31.1-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bedtools) and [GHCR](https://github.com/taffish/bedtools/pkgs/container/bedtools).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
